@@ -42,6 +42,9 @@ public class Trade {
     @Column(precision = 19, scale = 2)
     private BigDecimal fees;
 
+    @Column(precision = 19, scale = 4)
+    private BigDecimal stopPrice;
+
     @Column(nullable = false)
     private LocalDate tradeDate;
 
@@ -89,6 +92,14 @@ public class Trade {
 
     public void setExitPrice(BigDecimal exitPrice) {
         this.exitPrice = exitPrice;
+    }
+
+    public BigDecimal getStopPrice() {
+        return stopPrice;
+    }
+
+    public void setStopPrice(BigDecimal stopPrice) {
+        this.stopPrice = stopPrice;
     }
 
     public Integer getContracts() {
