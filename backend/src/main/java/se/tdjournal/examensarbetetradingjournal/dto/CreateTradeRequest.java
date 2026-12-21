@@ -23,6 +23,10 @@ Trade.Direction direction,
 @DecimalMin(value = "0.0", inclusive = false, message = "Entry price must be greater than 0")
 BigDecimal entryPrice,
 
+@NotNull(message = "Stop price is required")
+@DecimalMin(value = "0.0", inclusive = false, message = "Stop price must be greater than 0")
+BigDecimal stopPrice,
+
 @DecimalMin(value = "0.0", inclusive = false, message = "Exit price must be greater than 0")
 BigDecimal exitPrice,
 

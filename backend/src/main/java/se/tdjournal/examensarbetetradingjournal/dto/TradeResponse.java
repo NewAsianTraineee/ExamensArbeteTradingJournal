@@ -10,10 +10,17 @@ public record TradeResponse(
         String instrument,
         Trade.Direction direction,
         BigDecimal entryPrice,
+        BigDecimal stopPrice,
         BigDecimal exitPrice,
         Integer contracts,
         BigDecimal contractMultiplier,
         BigDecimal fees,
+        BigDecimal resultPoints,
+        BigDecimal riskPoints,
+        BigDecimal riskDollars,
+        BigDecimal grossPnl,
+        BigDecimal netPnl,
+        BigDecimal rMultiple,
         LocalDate tradeDate,
         String notes
 ){

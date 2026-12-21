@@ -40,11 +40,18 @@ class TradeControllerTest {
                 1L,
                 "ES",
                 Trade.Direction.LONG,
-                new BigDecimal("5000.2500"),
-                new BigDecimal("5002.5000"),
-                2,
+                new BigDecimal("6000.0000"),
+                new BigDecimal("5995.0000"),
+                new BigDecimal("6012.5000"),
+                1,
                 new BigDecimal("50.0000"),
-                new BigDecimal("8.00"),
+                new BigDecimal("4.00"),
+                new BigDecimal("12.5000"),
+                new BigDecimal("5.0000"),
+                new BigDecimal("250.0000"),
+                new BigDecimal("625.0000"),
+                new BigDecimal("621.0000"),
+                new BigDecimal("2.5000"),
                 LocalDate.of(2026, 12, 16),
                 "Test trade"
         );
@@ -54,11 +61,12 @@ class TradeControllerTest {
                 {
                   "instrument": "ES",
                   "direction": "LONG",
-                  "entryPrice": 5000.2500,
-                  "exitPrice": 5002.5000,
-                  "contracts": 2,
+                  "entryPrice": 6000.0000,
+                  "stopPrice": 5995.0000,
+                  "exitPrice": 6012.5000,
+                  "contracts": 1,
                   "contractMultiplier": 50.0000,
-                  "fees": 8.00,
+                  "fees": 4.00,
                   "tradeDate": "2026-12-16",
                   "notes": "Test trade"
                 }
@@ -71,7 +79,13 @@ class TradeControllerTest {
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.instrument").value("ES"))
                 .andExpect(jsonPath("$.direction").value("LONG"))
-                .andExpect(jsonPath("$.contracts").value(2))
+                .andExpect(jsonPath("$.contracts").value(1))
+                .andExpect(jsonPath("$.resultPoints").isNumber())
+                .andExpect(jsonPath("$.riskPoints").isNumber())
+                .andExpect(jsonPath("$.riskDollars").isNumber())
+                .andExpect(jsonPath("$.grossPnl").isNumber())
+                .andExpect(jsonPath("$.netPnl").isNumber())
+                .andExpect(jsonPath("$.rMultiple").isNumber())
                 .andExpect(jsonPath("$.notes").value("Test trade"));
 
         verify(tradeService).createTrade(any(CreateTradeRequest.class));
@@ -84,10 +98,17 @@ class TradeControllerTest {
                 "NQ",
                 Trade.Direction.SHORT,
                 new BigDecimal("18000.0000"),
+                new BigDecimal("18025.0000"),
                 new BigDecimal("17990.0000"),
                 1,
                 new BigDecimal("20.0000"),
                 new BigDecimal("4.00"),
+                new BigDecimal("10.0000"),
+                new BigDecimal("25.0000"),
+                new BigDecimal("500.0000"),
+                new BigDecimal("200.0000"),
+                new BigDecimal("196.0000"),
+                new BigDecimal("0.4000"),
                 LocalDate.of(2026, 12, 16),
                 "Short trade"
         );
@@ -98,7 +119,9 @@ class TradeControllerTest {
                 .andExpect(jsonPath("$").isArray())
                 .andExpect(jsonPath("$[0].id").value(2))
                 .andExpect(jsonPath("$[0].instrument").value("NQ"))
-                .andExpect(jsonPath("$[0].direction").value("SHORT"));
+                .andExpect(jsonPath("$[0].direction").value("SHORT"))
+                .andExpect(jsonPath("$[0].netPnl").isNumber())
+                .andExpect(jsonPath("$[0].rMultiple").isNumber());
 
         verify(tradeService).getAllTrades();
     }
